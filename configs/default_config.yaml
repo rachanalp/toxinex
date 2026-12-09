@@ -1,0 +1,46 @@
+project:
+  name: ToxiNex
+  seed: 42
+  targets:
+    - NR-AR
+    - SR-MMP
+    - SR-p53
+
+data:
+  raw_csv_path: data/raw/tox21.csv.gz
+  tox21_url: https://deepchemdata.s3-us-west-1.amazonaws.com/datasets/tox21.csv.gz
+  processed_graphs_path: data/processed/tox21_pyg_graphs.pt
+  summary_json_path: data/processed/dataset_summary.json
+  scaffold_split_path: data/splits/splits_scaffold.json
+  random_split_path: data/splits/splits_random.json
+  keep_largest_fragment: true
+  deduplicate_canonical_smiles: true
+  split_ratios:
+    train: 0.80
+    val: 0.10
+    test: 0.10
+
+features:
+  node_dim: 44
+  edge_dim: 10
+  morgan_radius: 2
+  morgan_nbits: 2048
+
+training:
+  batch_size: 64
+  epochs: 80
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  patience: 15
+  primary_metric: roc_auc
+  secondary_metrics:
+    - pr_auc
+    - macro_f1
+
+model:
+  gnn_hidden_dim: 128
+  gnn_num_layers: 3
+  gnn_dropout: 0.2
+  mlp_hidden_dim: 256
+  mlp_dropout: 0.3
+  rf_n_estimators: 300

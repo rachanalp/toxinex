@@ -1,0 +1,53 @@
+{
+  "project": "ToxiNex",
+  "seed": 42,
+  "targets": [
+    "NR-AR",
+    "SR-MMP",
+    "SR-p53"
+  ],
+  "raw_row_count": 7831,
+  "invalid_or_rejected_count": 8,
+  "rejection_breakdown": {
+    "rdkit_parse_failure": 8
+  },
+  "duplicate_canonical_smiles_removed": 114,
+  "final_molecule_count": 7709,
+  "node_feature_dim": 44,
+  "edge_feature_dim": 10,
+  "split_sizes": {
+    "scaffold": {
+      "train": 6167,
+      "val": 63,
+      "test": 1479
+    },
+    "random": {
+      "train": 6167,
+      "val": 771,
+      "test": 771
+    }
+  },
+  "target_label_statistics": {
+    "NR-AR": {
+      "valid_count": 7144,
+      "missing_count": 565,
+      "positive_count": 305,
+      "negative_count": 6839,
+      "positive_rate_among_valid": 0.0427
+    },
+    "SR-MMP": {
+      "valid_count": 5720,
+      "missing_count": 1989,
+      "positive_count": 907,
+      "negative_count": 4813,
+      "positive_rate_among_valid": 0.1586
+    },
+    "SR-p53": {
+      "valid_count": 6669,
+      "missing_count": 1040,
+      "positive_count": 417,
+      "negative_count": 6252,
+      "positive_rate_among_valid": 0.0625
+    }
+  }
+}

@@ -1,0 +1,28 @@
+# Python & environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+env/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Large datasets, graph caches, and model checkpoints
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*.pt
+checkpoints/
+*.ckpt
+*.pth
+*.safetensors
+*.onnx
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/settings.json
